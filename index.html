@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Frases Chuck Norris</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #00ffc6;
+      text-shadow: 0 0 10px rgba(0,255,198,0.7);
+      animation: fadeIn 1s ease;
+    }
+
+    #contenedor-chiste {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 25px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 600px;
+      font-size: 1.2rem;
+      line-height: 1.5;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 20px;
+      transition: background 0.3s ease;
+    }
+
+    #contenedor-chiste:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    #boton-chiste {
+      margin-top: 30px;
+      padding: 14px 35px;
+      background: #00ffc6;
+      color: #0f2027;
+      font-weight: bold;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(0,255,198,0.5);
+    }
+
+    #boton-chiste:hover {
+      background: #00d4a3;
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(0,255,198,0.8);
+    }
+
+    #boton-chiste:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-15px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <h1> Frases Legendarias de Chuck Norris</h1>
+  <div id="contenedor-chiste">Presiona el botón para generar una frase</div>
+  <button id="boton-chiste">Obtener nueva frase</button>
+
+  <script>
+    const botonFrase = document.getElementById("boton-chiste");
+    const cajaFrase = document.getElementById("contenedor-chiste");
+
+    botonFrase.addEventListener("click", async () => {
+      try {
+ 
+        const peticion = await fetch("https://api.chucknorris.io/jokes/random");
+        const datos = await peticion.json();
+        const fraseOriginal = datos.value;
+
+        const traduccion = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(fraseOriginal)}&langpair=en|es`);
+        const traducido = await traduccion.json();
+        const fraseFinal = traducido.responseData.translatedText;
+
+        cajaFrase.textContent = fraseFinal;
+      } catch (err) {
+        cajaFrase.textContent = "⚠️ No se pudo obtener la frase. Intenta de nuevo.";
+      }
+    });
+  </script>
+</body>
+</html>
